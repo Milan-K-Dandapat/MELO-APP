@@ -1,0 +1,75 @@
+.chat-app {
+  display: flex;
+  height: 100vh;
+}
+
+/* Chat List */
+.chat-list {
+  flex: 1;
+  border-right: 1px solid #dddddd35;
+  overflow-y: auto;
+}
+
+/* Chat Section */
+.chat-section {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #dddddd35;
+  position: relative;
+}
+
+/* Details Section */
+.details-section {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Back and Details Buttons */
+.back-button,
+.details-button {
+  position: absolute;
+  top: 10px;
+  padding: 8px 12px;
+  background-color: #5183fe;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.back-button {
+  left: 10px;
+}
+
+.details-button {
+  right: 10px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .chat-app {
+    flex-direction: column;
+  }
+
+  .chat-list {
+    display: none;
+  }
+
+  .chat-section {
+    flex: 1;
+    border-right: none;
+  }
+
+  .details-section {
+    display: none;
+  }
+
+  .back-button {
+    display: block;
+  }
+
+  .details-button {
+    display: none;
+  }
+}

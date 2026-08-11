@@ -1,0 +1,264 @@
+/*
+ * Clean CSS for the AddUser modal content box.
+ * It relies on a parent .modal-overlay for fixed positioning and centering.
+ */
+
+.addUser {
+    /* Dimensions and Spacing */
+    width: 95%; /* Take 95% of the parent (modal-overlay) width on smaller screens */
+    max-width: 420px; /* Maximum width for desktop/larger screens */
+    max-height: 90vh; /* Maximum height relative to viewport height */
+    padding: 25px 30px; /* Default internal padding for larger screens */
+    box-sizing: border-box; /* Include padding in element's total width/height */
+
+    /* Appearance */
+    background-color: #1a2233; /* Slightly different dark background */
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); /* More prominent shadow */
+    color: #f0f0f0; /* Light text */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Internal Layout */
+    display: flex;
+    flex-direction: column; /* Stack children (form, list) vertically */
+    gap: 20px; /* Space between form and user list */
+
+    /* Scrollability for the modal content if it overflows its max-height */
+    overflow-y: auto;
+
+    position: relative; /* Needed for the absolute positioning of the close-button */
+
+    /* NEW: Adjust padding for smaller mobile screens */
+    @media (max-width: 480px) { /* Apply to screens up to 480px wide (typical phone portrait) */
+        /* Increased top padding to ensure close button does not overlap search input/button */
+        padding: 50px 15px 15px 15px; /* Top, Right, Bottom, Left */
+    }
+
+    /* Adjust padding for larger screens too, just in case */
+    @media (min-width: 481px) {
+        padding: 50px 30px 25px 30px; /* Increased top padding */
+    }
+}
+
+/* Scrollbar styles for the main modal content box (transparent, if scrollbar is visible) */
+.addUser::-webkit-scrollbar {
+    width: 8px;
+    border-radius: 4px;
+}
+.addUser::-webkit-scrollbar-track {
+    background: transparent; /* Changed to transparent */
+    border-radius: 4px;
+}
+.addUser::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 123, 255, 0.3); /* Semi-transparent blue for thumb */
+    border-radius: 4px;
+}
+
+
+/* --- Search Form Styling --- */
+.addUser form {
+    display: flex;
+    flex-wrap: wrap; /* Allow input and button to wrap */
+    gap: 10px; /* Space between form elements */
+    justify-content: center; /* Center elements horizontally */
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.addUser form input {
+    flex: 1 1 150px; /* Flexible, but minimum 150px width */
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #005eff;
+    background-color: #24293e;
+    color: #e0e0e0;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.addUser form input:focus {
+    outline: none;
+    border-color: #5aaeff;
+    background-color: #2e364a;
+}
+
+.addUser form button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #007bff, #5aaeff); /* Updated gradient */
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    flex-shrink: 0;
+}
+.addUser form button:hover {
+    background: linear-gradient(135deg, #5aaeff, #007bff);
+    box-shadow: 0 0 10px #5aaeff;
+}
+
+
+/* --- User List Container --- */
+.addUser .user-list {
+    width: 100%;
+    flex-grow: 1; /* Allows it to take remaining vertical space */
+    overflow-y: auto; /* Makes the list itself scrollable */
+
+    /* MODIFIED: Calculate max-height to show exactly 5 users + space for the 6th */
+    /* Each .user item is roughly 55px (min-height) + 12px (gap from parent flex)
+       So, 5 users will take approx: 5 * 55px (items) + 4 * 12px (gaps between items) = 275px + 48px = 323px.
+       Let's use 320px for consistency. */
+    max-height: 320px; /* Adjust this value if rows are taller/shorter after testing */
+
+
+    padding-right: 5px; /* Space for list scrollbar */
+    display: flex;
+    flex-direction: column; /* Each .user item stacks vertically */
+    gap: 12px; /* Slightly reduced gap between users */
+}
+
+/* Scrollbar styles for the internal user list */
+.addUser .user-list::-webkit-scrollbar {
+    width: 6px; /* Even thinner scrollbar */
+}
+.addUser .user-list::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+}
+.addUser .user-list::-webkit-scrollbar-thumb {
+    background-color: rgba(51, 153, 255, 0.3); /* Semi-transparent blue for thumb */
+    border-radius: 3px;
+}
+
+
+/* --- Individual User Item Styles (Row Layout for ALL Screens) --- */
+.addUser .user-list .user {
+    display: flex;
+    flex-direction: row; /* Keep as row for all screen sizes */
+    flex-wrap: nowrap; /* Ensure elements don't wrap to the next line */
+    align-items: center; /* Vertically center items */
+    /* Changed to space-between to push the button to the far right */
+    justify-content: space-between;
+    gap: 10px; /* Gap between avatar/username and the button */
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 15px; /* Padding for the user item itself */
+    flex-shrink: 0;
+    width: 100%; /* Ensure it takes full width */
+    box-sizing: border-box; /* Crucial for correct width calculation with padding */
+    min-width: 0; /* Allow the container to shrink if needed */
+    overflow-x: hidden; /* Hide horizontal overflow if internal elements are too wide */
+    /* Add a min-height for consistent row height calculation for scrollbar */
+    min-height: 55px; /* Approximate height of one user item, adjust if needed */
+}
+
+/* Updated styling for the avatar and username, directly within .user */
+.addUser .user-list .user .user-avatar { /* New class name */
+    width: 40px; /* Slightly smaller avatar to save space */
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+    border: 1px solid #005eff;
+    flex-shrink: 0; /* Prevent avatar from shrinking */
+    margin-right: 8px; /* Gap between avatar and username */
+}
+
+.addUser .user-list .user .user-username { /* New class name */
+    font-size: 0.85rem; /* Slightly smaller username font to save space */
+    font-weight: 500;
+    color: #e0e0e0;
+    white-space: nowrap; /* Keep username on a single line */
+    overflow: hidden; /* Hide overflow */
+    text-overflow: ellipsis; /* Add ellipsis if hidden */
+    flex-grow: 1; /* Allow username to take available space but truncate */
+    flex-shrink: 1; /* Allow username to shrink more aggressively if needed */
+    min-width: 20px; /* Prevent username from disappearing completely but allow shrinking */
+    max-width: 100%; /* Ensure it doesn't overflow its own flex parent */
+    line-height: 1.2; /* Adjust line height for better vertical centering if needed */
+}
+
+/* Add User Button for individual user - using new class name */
+.addUser .user-list .user .user-add-button { /* New class name */
+    padding: 5px 12px; /* Smaller button padding to save space */
+    border-radius: 5px;
+    background: linear-gradient(135deg, #007bff, #5aaeff);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.75rem; /* Smaller button font size */
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    flex-shrink: 0; /* Prevent button from shrinking */
+    white-space: nowrap; /* Keep button text on one line */
+    margin-left: auto; /* Pushes the button to the right */
+    flex-grow: 0; /* Don't grow */
+    flex-basis: auto; /* Base size on content */
+    min-width: fit-content; /* Ensure the button has enough space for its text */
+}
+.addUser .user-list .user .user-add-button:hover {
+    background: linear-gradient(135deg, #5aaeff, #007bff);
+    box-shadow: 0 0 6px #5aaeff;
+}
+
+/* Remove border/padding for the very first item if desired */
+.addUser .user:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+/* --- Placeholder for Loading/No Users --- */
+.addUser p {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #a0a0a0;
+    padding: 10px;
+}
+
+/* Close Button styles */
+.addUser .close-button {
+    position: absolute; /* Position relative to the .addUser container */
+    top: 10px; /* Moved further into the corner */
+    right: 10px; /* Moved further into the corner */
+    background: none;
+    border: none;
+    font-size: 1.8rem; /* Make it easily tappable */
+    font-weight: bold;
+    color: #ccc;
+    cursor: pointer;
+    padding: 5px;
+    line-height: 1; /* Adjust vertical alignment */
+    transition: color 0.2s ease;
+    z-index: 10; /* Ensure it's above other content */
+}
+
+.addUser .close-button:hover {
+    color: #fff;
+}
+
+/* Add this to a global CSS file, e.g., App.css or index.css */
+
+.modal-overlay {
+  position: fixed; /* Ensures it covers the entire viewport */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent dark background */
+  display: flex; /* Use flexbox for easy centering */
+  justify-content: center; /* Horizontally center content */
+  align-items: center; /* Vertically center content */
+  z-index: 1000; /* Ensures the modal appears on top of other content */
+  /* Optional: Smooth transition for appearance */
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+}
+
+/* Optional: Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Your .addUser styles (from addUser.css) will then style the box itself */
+

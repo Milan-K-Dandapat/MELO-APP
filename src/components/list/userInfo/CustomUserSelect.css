@@ -1,0 +1,99 @@
+/* components/groupchat/CustomUserSelect.css */
+
+.custom-select-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+  font-family: 'Arial', sans-serif; /* Adjust to your app's font */
+}
+
+.select-selected {
+  background-color: var(--input-background); /* Use your app's input background */
+  border: 1px solid var(--border-color); /* Use your app's border color */
+  border-radius: 8px;
+  padding: 10px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  color: var(--text-color); /* Use your app's text color */
+}
+
+.select-selected:hover {
+  background-color: var(--hover-background); /* A slightly darker input background on hover */
+}
+
+.select-selected .selected-user-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.select-selected .placeholder-text {
+    color: #888; /* Dim the placeholder text */
+}
+
+.select-selected .dropdown-arrow {
+  transition: transform 0.2s ease;
+  color: var(--text-color);
+}
+
+.select-selected .dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+.select-items {
+  position: absolute;
+  background-color: var(--chat-background); /* Or a similar background for dropdown */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 1001; /* Ensure it's above the modal content, but below the overlay */
+  top: calc(100% + 5px); /* Position below the selected item with a gap */
+  left: 0;
+}
+
+.select-item {
+  padding: 10px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid var(--border-color-light); /* Lighter border for separation */
+  color: var(--text-color);
+}
+
+.select-item:last-child {
+  border-bottom: none;
+}
+
+.select-item:hover {
+  background-color: var(--hover-background);
+}
+
+.option-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Style for admin names */
+.admin-name {
+  color: #e74c3c; /* Red color for admin names */
+  font-weight: bold;
+}
+
+.no-users-message {
+  padding: 10px 15px;
+  color: #777;
+  text-align: center;
+  font-style: italic;
+}

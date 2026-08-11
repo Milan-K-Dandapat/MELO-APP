@@ -1,0 +1,432 @@
+.login {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 200px;
+  padding: 40px 20px;
+}
+
+.login .item {
+  flex: 1 1 300px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background-color: rgba(17, 25, 40, 0.5);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.login form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 20px;
+}
+
+.login input[type="text"],
+.login input[type="password"],
+.login input[type="email"] {
+  padding: 15px;
+  border: none;
+  outline: none;
+  background-color: rgba(17, 25, 40, 0.6);
+  color: white;
+  border-radius: 8px;
+  font-size: 16px;
+  width: 100%;
+}
+
+.login label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-decoration: underline;
+  color: white;
+}
+
+.login label img {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.login button {
+  padding: 15px;
+  border: none;
+  background-color: #ff00e6;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+
+.login button:hover:not(:disabled) {
+  background-color: #000;
+}
+
+.login button:disabled {
+  cursor: not-allowed;
+  background-color: rgb(2, 70, 70);
+}
+
+.login .separator {
+  height: 2px;
+  width: 100%;
+  max-width: 300px;
+  background-color: #dddddd35;
+  margin: 20px 0;
+}
+
+@media (max-width: 768px) {
+  .login {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .login .separator {
+    height: 2px;
+    width: 100%;
+    background-color: #dddddd35;
+  }
+}
+
+@media (max-width: 480px) {
+  .login input,
+  .login button {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .login label img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Mobile-specific toggle buttons */
+.mobile-toggle {
+  display: none;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+.mobile-toggle button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background-color: #ffffff22;
+  color: white;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.mobile-toggle .active {
+  background-color: #ff00e6;
+}
+
+@media (max-width: 768px) {
+  .mobile-toggle {
+    display: flex;
+    width: 100%;
+    max-width: 400px;
+    justify-content: center;
+  }
+
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  .login {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .separator {
+    display: none;
+  }
+}
+
+.login .separator {
+  background-color: #dddddd35;
+}
+
+@media (min-width: 769px) {
+  .login .separator {
+    width: 2px;
+    height: auto;
+    align-self: stretch;
+    margin: 0 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .login .separator {
+    height: 2px;
+    width: 100%;
+    max-width: 300px;
+    margin: 20px 0;
+  }
+
+  /* ✅ Added: Make sign in/up boxes shrink to content */
+  .login .item {
+    height: auto !important;
+  }
+}
+
+/* login.css */
+
+/* Add this to your existing login.css */
+
+.forgot-password-link {
+  color: #a0a0a0;
+  text-align: center;
+  margin-top: 15px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: color 0.2s ease-in-out;
+}
+
+.forgot-password-link:hover {
+  color: #fff;
+}
+
+.forgot-password-section {
+  flex: 1;
+  background-color: var(--dark-navy);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.forgot-password-section h2 {
+  color: #fff;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.forgot-password-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.forgot-password-section form input {
+  padding: 15px 20px;
+  background-color: var(--input-bg);
+  border: none;
+  outline: none;
+  color: #fff;
+  border-radius: 5px;
+}
+
+.forgot-password-section form input::placeholder {
+  color: #a0a0a0;
+}
+
+.forgot-password-section form button {
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.forgot-password-section form button:hover:not(:disabled) {
+  background-color: var(--primary-hover-color);
+}
+
+.forgot-password-section form button:disabled {
+  background-color: var(--disabled-bg);
+  cursor: not-allowed;
+}
+
+.forgot-password-section .back-to-login-btn {
+  background-color: #6c757d;
+  margin-top: 10px;
+}
+
+.forgot-password-section .back-to-login-btn:hover:not(:disabled) {
+  background-color: #5a6268;
+}
+
+
+.otp-verification-section {
+  flex: 1;
+  background-color: var(--dark-navy);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.otp-verification-section h2 {
+  color: #fff;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.otp-verification-section p {
+  color: #a0a0a0;
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+
+.otp-verification-section strong {
+  color: var(--primary-color);
+}
+
+.otp-verification-section button {
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  max-width: 300px;
+}
+
+.otp-verification-section button:hover:not(:disabled) {
+  background-color: var(--primary-hover-color);
+}
+
+.otp-verification-section button:disabled {
+  background-color: var(--disabled-bg);
+  cursor: not-allowed;
+}
+
+.otp-verification-section .note {
+  font-size: 13px;
+  color: #707070;
+  margin-top: 15px;
+}
+
+.otp-verification-section .back-to-login-btn {
+  background-color: #6c757d;
+  margin-top: 10px;
+}
+
+.otp-verification-section .back-to-login-btn:hover:not(:disabled) {
+  background-color: #5a6268;
+}
+
+
+/* Adjustments for mobile responsiveness if needed */
+@media (max-width: 768px) {
+  .login .item {
+    padding: 20px;
+    margin: 25px;
+    width: 100%;
+    height: auto;
+  }
+
+  .login-form.hide-on-mobile,
+  .signup-form.hide-on-mobile,
+  .forgot-password-section.hide-on-mobile {
+    display: none;
+  }
+
+  /* Ensure the active form always displays */
+  .login-form:not(.hide-on-mobile),
+  .signup-form:not(.hide-on-mobile),
+  .forgot-password-section:not(.hide-on-mobile) {
+    display: flex;
+  }
+
+  .separator {
+    display: none;
+  }
+}
+
+/* Define CSS Variables if you haven't already */
+:root {
+  --primary-color: #da3e52;
+  --primary-hover-color: #c03345;
+  --dark-navy: #1a1a2e;
+  --input-bg: #2d2d44;
+  --disabled-bg: #4e4e5a;
+}
+
+/* --- NEW STYLES FOR SOCIAL LOGIN BUTTONS --- */
+.social-login-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-icon-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    padding: 0;
+}
+
+.social-icon-btn img {
+    width: 35px;
+    height: 35px;
+}
+
+.social-icon-btn:hover:enabled {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  
+}
+
+.social-icon-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.social-icon-btn.google {
+    background-color: transparent;
+ 
+}
+
+.social-icon-btn.github {
+    background-color: transparent;
+   
+}
+
+.social-login-container button:hover:not(:disabled) {
+   background-color: white;
+}

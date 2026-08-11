@@ -1,0 +1,797 @@
+/* detail.css */
+
+/* --- Default Desktop Styles --- */
+
+.detail {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 100vh;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #888 #f0f0;
+    background-color: transparent;
+    color: #ffffff;
+    border-left: 1px solid #dddddd35;
+    position: relative; /* Keep this for positioning the close button */
+}
+
+/* Close button - HIDDEN by default on Desktop */
+.detail-close-button {
+    display: none; /* This ensures it's not shown on larger screens */
+    position: absolute; /* Position it absolutely within the detail panel */
+    top: 20px;
+    right: 20px;
+    z-index: 1000; /* Ensure it's on top of other content */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    /* Styles for the X icon itself - moved from hover to always apply to icon */
+    color: white; /* Ensures the icon color is white */
+}
+.detail-close-button:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Hover background for button area */
+    border-radius: 50%; /* Make hover area round */
+}
+
+/* User Section */
+.detail .user {
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #dddddd35;
+}
+
+.detail .user img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.detail .user p {
+    color: #eeeeee;
+    font-size: 15px;
+    text-align: center;
+}
+
+.detail .user .bio-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 300px;
+    margin-top: 10px;
+    align-items: center;
+}
+
+.detail .user .bio-edit input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #888;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.detail .user .bio-edit input:focus {
+    border-color: #1a73e8;
+}
+
+.detail .user .bio-edit .bio-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.detail .user .bio-edit .bio-buttons button {
+    padding: 8px 14px;
+    background-color: #1a73e8;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.detail .user .bio-edit .bio-buttons button:hover {
+    background-color: #0f5fc2;
+}
+
+.detail .user button {
+    padding: 8px 14px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.detail .user button:hover {
+    background-color: #444;
+}
+
+/* NEW: Follow Stats */
+.detail .user .follow-stats {
+    display: flex;
+    gap: 25px; /* Space between "Followers" and "Following" */
+    margin-top: 15px; /* Space from bio */
+    color: #bbb;
+    font-size: 14px;
+}
+
+.detail .user .follow-stats .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.detail .user .follow-stats .stat-item:hover {
+    color: #fff; /* Highlight on hover */
+}
+
+.detail .user .follow-stats .count {
+    font-size: 1.2em; /* Make the number slightly larger */
+    font-weight: bold;
+    color: #fff; /* Ensure numbers are bright white */
+}
+
+/* NEW: Follow/Unfollow Button */
+.detail .user .follow-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 20px; /* Space from follow stats */
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.detail .user .follow-button.follow-btn {
+    background-color: #28a745; /* Green for Follow */
+    color: white;
+}
+
+.detail .user .follow-button.follow-btn:hover {
+    background-color: #218838;
+}
+
+.detail .user .follow-button.unfollow-btn {
+    background-color: #dc3545; /* Red for Unfollow */
+    color: white;
+}
+
+.detail .user .follow-button.unfollow-btn:hover {
+    background-color: #c82333;
+}
+
+.detail .user .follow-button:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+
+/* Info Section */
+.detail .info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.detail .info .option .title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.detail .info .option .title img {
+    width: 30px;
+    height: 30px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.detail .info .option .photos { /* This class is used for the grid container */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.detail .info .option .photos .photoItem {
+    display: flex;
+    flex-direction: column; /* Stack image/video and name */
+    align-items: center;
+    justify-content: center; /* Center content vertically */
+    position: relative; /* For download button positioning */
+    padding: 6px;
+    background-color: rgba(255, 255, 255, 0.05); /* Slightly less opaque background */
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease;
+    text-align: center;
+    overflow: hidden; /* Ensure content doesn't spill */
+}
+
+.detail .info .option .photos .photoItem span {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 300;
+    margin-top: 5px; /* Space between media and name */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%; /* Ensure text fits */
+}
+
+/* Base styles for media elements within photoItem */
+.photoItem img,
+.photoItem video {
+    width: 100%; /* Make them fill the container */
+    height: 100px; /* Fixed height for consistency */
+    border-radius: 8px; /* Slightly rounded corners */
+    object-fit: cover; /* Cover the area, cropping if necessary */
+    display: block; /* Remove extra space below inline elements */
+    margin-bottom: 5px; /* Space for the name below */
+}
+
+/* Specific styling for video element controls */
+.photoItem video {
+    background-color: black; /* Ensure black background if video is loading or has transparency */
+}
+
+.detail .info .option .content {
+    margin-top: 15px;
+    padding-left: 10px;
+    font-size: 14px;
+    color: #eeeeee;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Setting Items within Content */
+.detail .info .option .content .setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.detail .info .option .content .setting-item:last-of-type {
+    border-bottom: none;
+}
+
+/* Toggle Switch Styles */
+.detail .info .option .content .switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 24px;
+}
+
+.detail .info .option .content .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.detail .info .option .content .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #555;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+.detail .info .option .content .slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+.detail .info .option .content input:checked + .slider {
+    background-color: #2196F3;
+}
+
+.detail .info .option .content input:focus + .slider {
+    box-shadow: 0 0 1px #2196F3;
+}
+
+.detail .info .option .content input:checked + .slider:before {
+    -webkit-transform: translateX(16px);
+    -ms-transform: translateX(16px);
+    transform: translateX(16px);
+}
+
+.detail .info .option .content .slider.round {
+    border-radius: 24px;
+}
+
+.detail .info .option .content .slider.round:before {
+    border-radius: 50%;
+}
+
+/* Clear Chat History Button */
+.detail .info .option .content .clear-chat-btn {
+    width: auto;
+    padding: 10px 15px;
+    margin-top: 15px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    align-self: flex-start;
+    transition: background-color 0.3s ease;
+}
+
+.detail .info .option .content .clear-chat-btn:hover {
+    background-color: #c82333;
+}
+
+/* Contact Info */
+.contact-info a {
+    color: #9cdcfe;
+    text-decoration: none;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+/* Common button style within .info, if applicable */
+.detail .info button {
+    padding: 15px;
+    background-color: rgba(178, 15, 15);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.detail .info button:hover {
+    background-color: rgba(103, 0, 22, 0.553);
+}
+
+/* Logout button specific style */
+.detail .info button.logout {
+    padding: 10px;
+    background-color: #1a73e8;
+}
+
+/* Download button - placed on top of media */
+.download-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    animation: fadeIn 0.3s ease;
+}
+
+.download-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.download-btn svg {
+    fill: white;
+    width: 18px;
+    height: 18px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1); /* Ensure it stays at scale 1 */
+    }
+}
+
+/* NEW: User Lists (Followers/Following Sections) */
+.detail .info .user-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Space between list items */
+    padding: 10px 0; /* Vertical padding within the section */
+}
+
+.detail .info .user-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Space between avatar and username */
+    background-color: rgba(255, 255, 255, 0.08); /* Slightly darker background for list items */
+    padding: 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+    cursor: pointer; /* Indicate clickability */
+}
+
+.detail .info .user-list-item:hover {
+    background-color: rgba(255, 255, 255, 0.15); /* Lighter on hover */
+}
+
+.detail .info .user-list-item img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%; /* Circular avatars */
+    object-fit: cover;
+    flex-shrink: 0; /* Prevent avatar from shrinking */
+}
+
+.detail .info .user-list-item span {
+    font-weight: 500;
+    color: #f0f2f5;
+    white-space: nowrap; /* Prevent username from wrapping */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Add ellipsis for long names */
+    flex-grow: 1; /* Allow username to take available space */
+}
+
+
+/* --- Mobile Specific Styles --- */
+@media (max-width: 768px) {
+    .detail {
+        /* These properties make it a full-screen overlay */
+        position: fixed; /* Crucial for full-screen overlay */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 999; /* Ensure it's above other elements */
+        background-color: rgba(16, 13, 13, 0.956); /* Use your app's main background or a solid color */
+        border-left: none; /* No border on mobile */
+        
+        /* Animation for sliding in from the top */
+        animation: slideInFromTop 0.4s ease-out forwards; /* Adjusted timing for smoother feel */
+        /* If you were using a transform to hide it (e.g., translateX(100%)), ensure you override it here if you want slide-in. */
+    }
+
+    /* Make the close button visible and style it for mobile */
+    .detail-close-button {
+        display: flex; /* Overrides 'display: none' from desktop to show it on mobile */
+        align-items: center;
+        justify-content: center;
+        top: 15px; /* Adjust as needed for mobile */
+        right: 15px; /* Adjust as needed for mobile */
+        background-color: rgba(0, 0, 0, 0.4); /* Semi-transparent background for better visibility */
+        border-radius: 50%; /* Make it round */
+        width: 40px; /* Make it a good tap target */
+        height: 40px; /* Make it a good tap target */
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Subtle shadow */
+    }
+
+    /* Ensure the X icon within the button is white */
+    .detail-close-button svg {
+        color: white; /* For lucide-react X icon */
+    }
+
+    /* Existing mobile adjustments */
+    .detail {
+        padding: 10px;
+    }
+
+    .detail .user {
+        padding: 20px 10px;
+        gap: 10px;
+    }
+
+    .detail .user img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .detail .user .bio-edit {
+        max-width: 100%;
+        padding: 0 10px;
+    }
+
+    .detail .info {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    /* Adjusted styles for shared media on smaller screens */
+    .detail .info .option .photos .photoItem {
+        flex-direction: column; /* Keep stacked layout */
+        gap: 5px; /* Smaller gap */
+        padding: 5px;
+    }
+    
+    .detail .info .option .photos .photoItem img,
+    .detail .info .option .photos .photoItem video {
+        width: 100%;
+        height: 80px; /* Slightly smaller height on mobile */
+        border-radius: 6px;
+    }
+
+    .photoItem span {
+        font-size: 13px; /* Smaller font for media names */
+    }
+
+    .download-btn {
+        width: 36px;
+        height: 36px;
+        top: 6px;
+        right: 6px;
+    }
+
+    .download-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .detail .user .bio-edit input,
+    .detail .user .bio-edit .bio-buttons button {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .detail .info button {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .detail .info .option .content {
+        font-size: 13px;
+        padding-left: 5px;
+    }
+
+    /* Adjust follower/following lists for mobile */
+    .detail .info .user-list-item {
+        padding: 8px; /* Slightly less padding */
+        gap: 10px; /* Smaller gap */
+    }
+
+    .detail .info .user-list-item img {
+        width: 35px; /* Smaller avatars */
+        height: 35px;
+    }
+
+    .detail .info .user-list-item span {
+        font-size: 14px; /* Adjust font size */
+    }
+}
+
+@media (max-width: 480px) {
+    .detail .user img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .detail .info .option .photos .photoItem img,
+    .detail .info .option .photos .photoItem video {
+        height: 70px; /* Even smaller height for very small screens */
+    }
+
+    .download-btn {
+        width: 30px;
+        height: 30px;
+        top: 4px;
+        right: 4px;
+    }
+
+    .download-btn svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .detail .user .bio-edit input {
+        font-size: 12px;
+    }
+
+    .detail .info .option .content,
+    .detail .info .option .photos .photoItem span { /* Corrected selector */
+        font-size: 12px;
+    }
+    /* Adjust follower/following lists for extra small screens */
+    .detail .info .user-list-item {
+        padding: 6px; /* Even less padding */
+        gap: 8px;
+    }
+    .detail .info .user-list-item img {
+        width: 30px; /* Smallest avatars */
+        height: 30px;
+    }
+    .detail .info .user-list-item span {
+        font-size: 13px;
+    }
+}
+
+/* Animation for sliding in from the top */
+@keyframes slideInFromTop {
+    from {
+        transform: translateY(-100%); /* Start off-screen above */
+    }
+    to {
+        transform: translateY(0); /* Slide to its final position */
+    }
+}
+
+/* NEW: Profile Picture Preview Overlay */
+.profile-preview-overlay {
+    position: fixed; /* Covers the entire viewport */
+    top: 0;
+    left: 0;
+    width: 100vw; /* Full viewport width */
+    height: 100vh; /* Full viewport height */
+    background-color: rgba(0, 0, 0, 0.8); /* Darker, semi-transparent background */
+    display: flex; /* Use flexbox for centering */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    z-index: 3000; /* Higher than other modals */
+    animation: fadeIn 0.2s ease-out; /* Fade-in effect */
+}
+
+/* NEW: Profile Picture Preview Content Box */
+.profile-preview-content {
+    background-color: #1a2233; /* Dark background for the modal content */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); /* Stronger shadow */
+    padding: 20px;
+    display: flex;
+    flex-direction: column; /* Stack image and username */
+    align-items: center;
+    gap: 15px;
+    position: relative; /* For positioning the close button (though removed here) */
+    max-width: 90vw; /* Max width relative to viewport */
+    max-height: 90vh; /* Max height relative to viewport */
+    overflow: hidden; /* Hide overflow if image is too large */
+    animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Pop-in effect */
+}
+
+/* NEW: Profile Picture within the Preview */
+.profile-preview-img {
+    max-width: 100%; /* Ensure image fits within its container */
+    max-height: 70vh; /* Limit image height to prevent overflow */
+    border-radius: 8px; /* Slightly rounded corners for the image */
+    object-fit: contain; /* Ensures the whole image is visible, scales down if needed */
+    border: 2px solid #5183fe; /* Optional border matching your theme */
+    cursor: pointer; /* Indicate it's clickable to close */
+}
+
+/* NEW: Username within the Preview */
+.profile-preview-username {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%; /* Ensure long usernames truncate */
+}
+
+/* Keyframe Animations (reused from chat.css/index.css) */
+/* (Keeping fadeIn and zoomIn as they were defined in your original CSS) */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Styles for buttons within the Privacy & Help content */
+.detail .info .option .content .privacy-action-btn {
+    width: 100%; /* Make buttons full width */
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-top: 15px; /* Space between buttons and other content */
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    color: white;
+    background-color: #5183fe; /* Default blue, similar to existing block button */
+}
+
+.detail .info .option .content .privacy-action-btn:hover {
+    background-color: #406edc; /* Darker blue on hover */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.detail .info .option .content .privacy-action-btn:disabled {
+    background-color: #333; /* Grey out when disabled */
+    cursor: not-allowed;
+    opacity: 0.7;
+    box-shadow: none;
+}
+
+/* Specific style for the Report User button to make it distinct */
+.detail .info .option .content .report-btn {
+    background-color: #dc3545; /* Red color for 'Report' action */
+}
+
+.detail .info .option .content .report-btn:hover {
+    background-color: #c82333; /* Darker red on hover */
+}
+
+.shared-files-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Adjust minmax as needed */
+    gap: 10px;
+    padding: 10px;
+}
+
+.shared-file-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-decoration: none;
+    color: #333;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.shared-file-item:hover {
+    transform: scale(1.05);
+}
+
+.file-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 5px;
+}
+
+.file-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.file-info span {
+    font-size: 0.9em;
+}
+
+.file-meta {
+    font-size: 0.8em;
+    color: #777;
+}

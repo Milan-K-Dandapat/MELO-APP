@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /sitemap.xml
+Disallow: /chat
+Disallow: /detail
+Disallow: /list
+Disallow: /notification
+Disallow: /settings
+
+Sitemap: https://meloapp.in/sitemap.xml

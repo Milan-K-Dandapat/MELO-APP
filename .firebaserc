@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "default": "reactchat-e7841",
+    "firebase firestore:delete groups --recursive": "reactchat-e7841",
+    "reactchat": "reactchat-e7841"
+  },
+  "targets": {},
+  "etags": {}
+}

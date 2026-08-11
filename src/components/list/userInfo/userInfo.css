@@ -1,0 +1,640 @@
+/* userInfo.css */
+
+.userInfo {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+    line-height: 50px; /* vertically center text with image height */
+    /* --- START: ADD THESE PROPERTIES FOR SINGLE LINE USERNAME --- */
+    white-space: nowrap; /* Prevents the text from wrapping */
+    overflow: hidden; /* Hides any text that overflows */
+    text-overflow: ellipsis; /* Adds "..." if text is clipped */
+    /* You may need to set a max-width for .user-details or .user h2
+       to control when the ellipsis appears, depending on your layout.
+       Let's try adding it to .user-details first, as it's the parent. */
+}
+
+/* Add or modify .user-details to give it a defined width if needed */
+.user-details {
+    /* Adjust this max-width based on your overall layout and how much space you want the username to occupy */
+    max-width: 150px; /* Example: adjust this value as needed */
+    display: flex;
+    flex-direction: column; /* To stack h2 and p */
+    justify-content: center; /* Vertically center content */
+    /* Remove text-align: center if you want text to align left */
+    text-align: left; /* Changed from center for better left alignment */
+}
+
+
+/* ADMIN LABEL STYLE */
+.admin-label {
+    background-color: #5183fe; /* Your primary accent color */
+    color: white;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 10px; /* Space from username */
+    vertical-align: middle; /* Align with text */
+    display: inline-block; /* Allows padding and margin */
+    /* Ensure admin label doesn't push the username to wrap if possible */
+    white-space: nowrap; /* Keep admin label on one line */
+}
+
+
+.icons {
+    display: flex;
+    gap: 20px;
+    align-items: center; /* vertically center icons */
+    position: relative;
+}
+
+.icons img {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* Dropdown container */
+.more-wrapper {
+    position: relative;
+}
+
+/* Transparent, modern dropdown styling (main dropdown) */
+.dropdown {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background: rgba(0, 0, 0, 0.6); /* Transparent dark background */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 6px 0;
+    width: 140px;
+    display: flex;
+    flex-direction: column;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(6px);
+}
+
+/* Dropdown items styling */
+.dropdown-item {
+    padding: 10px 15px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s ease;
+    font-family: inherit;
+    width: 100%;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px; /* Apply border-radius on hover for a subtle effect */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .user h2 {
+        font-size: 16px;
+        line-height: 50px;
+        /* Re-apply overflow properties for smaller screens too */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    /* Adjust max-width for .user-details on smaller screens if needed */
+    .user-details {
+        max-width: 100px; /* Example: Adjust for mobile if usernames are still too long */
+    }
+
+    .dropdown {
+        width: 130px;
+        top: 45px;
+    }
+
+    .dropdown-item {
+        padding: 8px 12px;
+        font-size: 16px;
+    }
+}
+
+/* --- Edit Profile/Bio/Status Modal Overlays and Inline Content --- */
+
+/* Background Blur Overlay (light, transparent) */
+.edit-profile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.05); /* subtle transparent white */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    inset: 0;
+    box-sizing: border-box;
+}
+
+/* Centered box (small and neat) - used for all modals (edit profile, edit bio, status) */
+.edit-profile-inline {
+    background: rgba(255, 255, 255, 0.12); /* transparent glass look */
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-right: 20%; /* Keep this margin if it aligns with your layout */
+    width: 300px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    backdrop-filter: blur(12px); /* double blur for depth */
+    max-height: 90vh; /* Allow modal to take up more vertical space */
+    overflow-y: auto; /* Enable scrolling if content overflows */
+}
+
+/* Avatar Preview */
+.avatar-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+/* General style for sections within the modals */
+.edit-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center content within section */
+    gap: 10px; /* Space between elements in a section */
+}
+
+.edit-section h4 {
+    color: #e0e0e0;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+/* File input - for "Choose Profile Picture" button */
+/* This targets the actual hidden file input and styles its browser-specific button */
+.edit-profile-inline input[type="file"] {
+    background-color: rgba(0, 0, 0, 0.2); /* Transparent dark background for input field itself */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Style the file input button (webkit for Chrome/Safari, standard for Firefox) */
+.edit-profile-inline input[type="file"]::-webkit-file-upload-button,
+.edit-profile-inline input[type="file"]::file-selector-button {
+    background-color: #007bff; /* Use your existing blue button style */
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-right: 15px; /* Space between button and file name */
+    font-weight: normal;
+}
+
+.edit-profile-inline input[type="file"]::-webkit-file-upload-button:hover,
+.edit-profile-inline input[type="file"]::file-selector-button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+.edit-profile-inline input[type="file"]:hover {
+    background-color: rgba(0, 0, 0, 0.3); /* Slightly darker on hover */
+}
+
+.edit-profile-inline input[type="file"]:focus {
+    outline: none;
+    border-color: #007bff; /* Consistent focus highlight */
+}
+
+
+/* Styling for Username and Bio inputs (matching profile picture box style) */
+.edit-profile-inline input[type="text"],
+.edit-profile-inline textarea {
+    width: 100%; /* Make them full width */
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Similar border to the overall modal */
+    border-radius: 8px; /* Slightly rounded corners */
+    background-color: rgba(0, 0, 0, 0.2); /* Transparent dark background */
+    color: #fff; /* White text color */
+    font-size: 14px;
+    box-sizing: border-box; /* Include padding in the element's total width and height */
+    margin-top: 5px; /* Add some space above the input */
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.edit-profile-inline input[type="text"]:focus,
+.edit-profile-inline textarea:focus {
+    outline: none; /* Remove default focus outline */
+    border-color: #007bff; /* Highlight border on focus */
+    background-color: rgba(0, 0, 0, 0.3); /* Slightly darker on focus */
+}
+
+.edit-profile-inline textarea {
+    resize: vertical; /* Allow vertical resizing only */
+    min-height: 80px; /* Minimum height for bio */
+}
+
+.edit-profile-inline small {
+    align-self: flex-end; /* Align character count to the right */
+    color: #bbb;
+    font-size: 0.8em;
+}
+
+
+/* Buttons */
+.edit-profile-inline button {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    background-color: #007bff; /* All save buttons are blue */
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.edit-profile-inline button:hover:not([disabled]) {
+    background-color: #0056b3; /* All save buttons are darker blue on hover */
+}
+
+.edit-profile-inline button:disabled {
+    background-color: #4a4a4a; /* Grey out disabled buttons */
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.edit-profile-inline .cancel-button { /* Use a class for the cancel button */
+    background-color: #dc3545; /* Red for the "Close" button */
+}
+
+.edit-profile-inline .cancel-button:hover:not([disabled]) {
+    background-color: #c82333; /* Darker red on hover for "Close" button */
+}
+
+
+/* Responsive for mobile */
+@media (max-width: 480px) {
+    .edit-profile-inline {
+        width: 90%;
+        margin-right: 0; /* Remove fixed margin, center properly */
+        margin-left: 0;
+    }
+}
+
+/* --- Styles for Large Avatar Display --- */
+
+.large-avatar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.8); /* Darker, more opaque background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Higher than edit modal to be on top */
+    cursor: pointer; /* Indicates it's clickable to close */
+}
+
+.large-avatar-img {
+    /* Adjusted max-width and max-height to make it smaller */
+    max-width: 60%; /* Original was 90% */
+    max-height: 60%; /* Original was 90% */
+    border-radius: 8px; /* Slightly rounded corners */
+    object-fit: contain; /* Ensures the whole image is visible, even if it has to shrink */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7); /* Stronger shadow for pop-out effect */
+}
+
+@media (max-width: 768px) {
+    .large-avatar-img {
+        /* Adjusted for smaller screens too */
+        max-width: 80%; /* Original was 95% */
+        max-height: 80%; /* Original was 95% */
+    }
+}
+
+/* --- User Bio Display and Edit Icon --- */
+.user-bio-display {
+    font-size: 14px;
+    color: #a5a5a5; /* Or a color that suits your theme */
+    margin-top: 5px; /* Add some space below the username */
+    /* max-width: 180px; */ /* Consider if this is needed, as it might cause unwanted wrapping if too small */
+    word-wrap: break-word; /* Ensure long bios wrap */
+    text-align: left; /* Keep left-aligned with username */
+    /* If you keep text-align: center on .edit-profile-inline, this will be overridden. */
+    /* To keep it consistent with the username, ensure its parent allows left alignment. */
+}
+
+/* Optional: Add specific styles for the edit-bio-icon if needed */
+.edit-bio-icon {
+    transition: transform 0.2s ease-in-out;
+}
+.edit-bio-icon:hover {
+    transform: scale(1.1);
+}
+
+/* --- Status Icon (re-targeting from create-status-icon) --- */
+/* The JSX uses 'alt='Status'', so we target that */
+.icons img[alt='Status'] {
+    width: 24px; /* Slightly larger for better tap target, matches edit icon */
+    height: 24px;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.icons img[alt='Status']:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* --- Status Modal Specific Content --- */
+
+/* Reusing existing .edit-profile-overlay and .edit-profile-inline */
+/* as per your provided HTML structure, but adding specific content styles */
+
+/* Current Status Display in the Status Modal */
+.current-status-display {
+    background-color: rgba(0, 0, 0, 0.1); /* Slightly distinct background */
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+    margin-bottom: 20px;
+    color: #e0e0e0;
+}
+
+.current-status-display h4 {
+    color: #87ceeb; /* Sky blue for headings */
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.status-timestamp {
+    font-size: 0.85em;
+    color: #b0b0b0;
+    margin-top: 10px;
+}
+
+.status-note {
+    font-size: 0.8em;
+    color: #909090;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.no-status-display {
+    background-color: rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+    margin-bottom: 20px;
+    color: #c0c0c0;
+}
+
+.no-status-display h4 {
+    color: #f0f0f0;
+    margin-bottom: 10px;
+}
+
+/* Styles for media previews within modals */
+.status-preview {
+    max-width: 100%;
+    max-height: 200px; /* Consistent height for previews */
+    object-fit: contain;
+    border-radius: 8px;
+    margin-top: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border for media */
+}
+
+/* Status Upload Section */
+.status-upload-section {
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.status-upload-section h4 {
+    color: #e0e0e0;
+    margin-bottom: 10px;
+}
+
+
+/* --- NEW STATUS OPTIONS STYLES (from previous response, now fully integrated) --- */
+.status-header {
+    display: flex;
+    justify-content: space-between; /* Push title and options apart */
+    align-items: center;
+    width: 100%; /* Take full width of its parent (.current-status-display) */
+    margin-bottom: 15px;
+}
+
+.status-options-wrapper {
+    position: relative;
+    display: inline-block; /* To contain the dropdown */
+}
+
+.status-options-icon {
+    width: 20px; /* Size of the more icon */
+    height: 20px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.status-options-icon:hover {
+    opacity: 1;
+}
+
+.status-options-dropdown {
+    position: absolute;
+    top: 100%; /* Position below the icon */
+    right: 0;
+    background: rgba(0, 0, 0, 0.8); /* Darker background for dropdown for better contrast */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Slightly stronger border */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); /* Stronger shadow */
+    backdrop-filter: blur(5px); /* Add blur for consistent glass effect */
+    z-index: 10; /* Ensure it's above other content in the modal */
+    min-width: 180px; /* Give more width for text */
+    overflow: hidden; /* For rounded button corners */
+    margin-top: 5px; /* Small gap below icon */
+    display: flex;
+    flex-direction: column;
+}
+
+.status-options-dropdown button {
+    background: none;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+    font-family: inherit; /* Ensure font consistency */
+}
+
+.status-options-dropdown button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.delete-status-button {
+    color: #ff6b6b; /* Red for delete action */
+}
+
+.delete-status-button:hover {
+    background-color: #ff6b6b30; /* Lighter red on hover */
+}
+
+/* Mobile responsiveness for status-specific elements */
+@media (max-width: 768px) {
+    .status-preview {
+        max-height: 150px; /* Adjust for smaller screens */
+    }
+    .current-status-display,
+    .no-status-display {
+        padding: 10px;
+    }
+    .current-status-display h4,
+    .no-status-display h4 {
+        font-size: 1em;
+    }
+}
+
+/* --- NEW: Avatar Wrapper for Status Ring and Avatar Options --- */
+.avatar-wrapper {
+    position: relative;
+    display: inline-block; /* To contain the avatar and its dropdown */
+    border-radius: 50%; /* Ensure it's round for the ring */
+    padding: 3px; /* Space for the ring border */
+    transition: border 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Smooth transition for the ring and shadow */
+}
+
+.avatar-wrapper.has-active-status {
+    /* This creates the "ring" effect like WhatsApp */
+    border: 3px solid #5183fe; /* Your accent color for the active status ring */
+    box-shadow: 0 0 0 2px rgba(81, 131, 254, 0.5); /* A subtle glow outside the ring */
+}
+
+/* Ensure the image itself fits perfectly inside the padding */
+.avatar-wrapper img {
+    display: block; /* Remove extra space below image */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: none; /* Remove any default img border if present */
+}
+
+
+/* --- NEW: Avatar Options Dropdown --- */
+/* userInfo.css */
+
+/* ... (your existing CSS) ... */
+
+/* --- NEW: Avatar Options Dropdown --- */
+.avatar-options-dropdown {
+    position: absolute;
+    top: calc(100% + 10px); /* Position below the avatar + some gap */
+    left: 80%; /* Center horizontally */
+    transform: translateX(-50%); /* Adjust to truly center */
+    background: rgba(0, 0, 0, 0.7); /* Transparent dark background */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 8px 0;
+    width: 180px; /* Default width for larger screens */
+    display: flex;
+    flex-direction: column;
+    z-index: 1000; /* Ensure it's above other elements but below modals */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px); /* Glassmorphism effect */
+}
+
+.avatar-options-dropdown .dropdown-item {
+    padding: 10px 15px;
+    font-size: 15px;
+    text-align: center;
+    white-space: nowrap; /* Prevent text from wrapping if it's slightly too long */
+}
+
+.avatar-options-dropdown .status-indicator {
+    color: #5183fe;
+    font-size: 1.2em;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* Adjust for responsive behavior: make it smaller on mobile screens */
+@media (max-width: 768px) { /* This media query targets screens up to 768px wide */
+    .avatar-options-dropdown {
+        width: 140px; /* Smaller width for mobile */
+        padding: 1px 0; /* Slightly less padding */
+    }
+    .avatar-options-dropdown .dropdown-item {
+        font-size: 14px; /* Smaller font size */
+        padding: 8px 10px; /* Smaller padding inside items */
+    }
+}
+
+/* Optional: Even smaller for very narrow screens, e.g., typically phone portrait */
+@media (max-width: 480px) {
+    .avatar-options-dropdown {
+        width: 130px; /* Even smaller width */
+    }
+    .avatar-options-dropdown .dropdown-item {
+        font-size: 13px; /* Even smaller font size */
+        padding: 7px 8px;
+    }
+}

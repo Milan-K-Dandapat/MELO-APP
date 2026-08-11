@@ -1,0 +1,1768 @@
+.chat {
+    flex: 2;
+    border-left: 1px solid #dddddd35;
+    border-right: 1px solid #dddddd35;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    /* Ensure chat container is a flex column */
+    min-height: 0;
+    /* Allow flex item to shrink below content size */
+}
+.message .texts > span:last-child {
+  white-space: nowrap;
+}
+.chat .top {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #dddddd35;
+    flex-shrink: 0;
+    /* Prevent the top bar from shrinking */
+    background-color: transparent;
+    /* Optional: Add a background to ensure visibility if underlying elements are transparent */
+    z-index: 100;
+    /* Ensure it's above chat messages if they overlap */
+}
+
+.chat .top .user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat .top .user img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.chat .top .user .texts {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.chat .top .user .texts span {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.chat .top .user .texts p {
+    font-size: 14px;
+    font-weight: 300;
+    color: #a5a5a5;
+}
+
+.chat .top .icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.chat .top .icons img {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* Mobile layout for top bar - row alignment */
+@media (max-width: 768px) {
+    .chat .top {
+        padding: 10px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .chat .top .user {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .chat .top .user img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .chat .top .user .texts span {
+        font-size: 14px;
+    }
+
+    .chat .top .user .texts p {
+        font-size: 12px;
+    }
+
+    .chat .top .icons {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .chat .top .icons img {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Added or modified for robust mobile display of the chat container */
+    .chat {
+        flex: 1;
+        border: none;
+        padding: 0; /* Changed from 0 10px; to ensure no horizontal padding on chat itself */
+        display: flex;
+        flex-direction: column;
+        height: 100%; /* Ensure the chat container takes full available height */
+        box-sizing: border-box; /* Include padding/border in height calculation */
+    }
+}
+
+.chat .center {
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #888 #f0f0;
+    overflow-x: hidden;
+    padding-bottom: 10px;
+    /* ✅ Added to prevent overlap */
+}
+
+
+.chat .center .message {
+    max-width: 70%;
+    display: flex;
+    gap: 10px;
+}
+
+.chat .center .message.own {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.chat .center .message img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.chat .center .message .texts {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 100%;
+    
+}
+
+.chat .center .message .texts img {
+    max-width: 220px;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    object-fit: contain;
+    display: block;
+}
+
+
+.chat .center .message .texts p {
+    display: inline-block;
+    padding: 10px 16px;
+    margin: 2px 0;
+    border-radius: 16px;
+    max-width: 100%;
+    width: fit-content;
+    background: rgba(255, 255, 255, 0.08);
+    /* or your color */
+    color: white;
+    font-size: 15px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+
+    
+}
+
+.chat .center .message.own .texts p {
+    background: linear-gradient(to right, #1B03A3, #FF6EC7);
+    color: white;
+     overflow-wrap: break-word; 
+     word-break: break-all;
+
+
+}
+
+.chat .center .message .texts span {
+    font-size: 13px;
+    color: #ccc;
+}
+
+/* NEW: Delivered/Seen Status */
+.delivery-status {
+    font-size: 11px;
+    color: #90caf9;
+    /* Light blue, adjust as needed */
+    margin-left: auto;
+    /* Pushes it to the right */
+    align-self: flex-end;
+    /* Aligns to the end of the flex container */
+    padding-right: 5px;
+    /* Small padding */
+}
+
+@media (max-width: 768px) {
+    .delivery-status {
+        font-size: 10px;
+        /* Slightly smaller on mobile */
+    }
+}
+
+
+.scroll-to-bottom-btn {
+    margin: 8px auto;
+    padding: 6px 14px;
+    font-size: 14px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    display: block;
+    z-index: 2;
+}
+
+
+.chat .bottom {
+    padding: 20px;
+    display: flex;
+    /* Keep flex display */
+    align-items: center;
+    justify-content: space-between;
+    /* Keep space-between for main elements */
+    border-top: 1px solid #dddddd35;
+    gap: 15px;
+    /* Reduced gap slightly to provide more room */
+    margin-top: auto;
+    position: relative;
+    /* CRUCIAL: For absolute positioning of media-preview */
+    z-index: 10;
+    /* Ensures the bottom bar is above chat messages */
+    flex-wrap: nowrap;
+    /* Prevent wrapping of main elements */
+    flex-shrink: 0;
+    /* Prevent the bottom bar from shrinking */
+}
+
+.chat .bottom .icons {
+    display: flex;
+    gap: 10px;
+    /* Reduced gap between icons */
+    /* Add flex-shrink to prevent icons from shrinking excessively */
+    flex-shrink: 0;
+}
+
+/* NEW: Styles for the individual upload labels (buttons) */
+/* These map to the .upload-label-v2 class I provided in GroupChatV2.jsx */
+.upload-label-v2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    /* Fixed width for icon container */
+    height: 32px;
+    /* Fixed height for icon container */
+    border-radius: 50%;
+    /* Make them round */
+    background-color: rgba(255, 255, 255, 0.08);
+    /* Background for the circle */
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    flex-shrink: 0;
+    /* Prevent from shrinking */
+}
+
+.upload-label-v2:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* Style for the actual icon image inside the label */
+.upload-label-v2 img {
+    width: 22px;
+    /* Icon size */
+    height: 22px;
+    /* Icon size */
+    object-fit: contain;
+    /* Optional: Invert color for dark theme if your icons are dark */
+    filter: brightness(0) invert(1);
+}
+
+/* Hide the actual file input */
+.upload-input-v2 {
+    display: none;
+}
+
+
+/* Adjustments for the main message input */
+.my-input {
+    flex: 1;
+    /* Allow the input to take available space */
+    min-width: 80px;
+    /* Ensure it doesn't get too small */
+    background-color: rgba(17, 25, 40, 0.5);
+    border: none;
+    outline: none;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.my-input:focus {
+    background-color: rgba(17, 25, 40, 0.7);
+}
+
+
+/* Adjustments for the send button */
+.chat .bottom .send-btn-v2 {
+    /* Changed from .sendButton to .send-btn-v2 to match JS */
+    background-color: #5183fe;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    /* Prevent from shrinking */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-weight: 600;
+}
+
+.chat .bottom .send-btn-v2:disabled {
+    background-color: #5183feb4;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.chat .bottom .send-btn-v2:not(:disabled):hover {
+    background-color: #3968d4;
+    transform: translateY(-1px);
+}
+
+
+/* --- NEW: Media Preview Container --- */
+.media-upload-preview {
+    position: absolute;
+    bottom: 100%;
+    /* Position it above the .chat .bottom container */
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    /* Stack thumbnail and actions */
+    align-items: center;
+    padding: 15px;
+    /* More padding */
+    background: rgba(17, 25, 40, 0.95);
+    /* Darker, more opaque background */
+    backdrop-filter: blur(10px);
+    /* Stronger blur */
+    border-top: 1px solid #dddddd35;
+    border-radius: 15px 15px 0 0;
+    /* Rounded top corners */
+    margin-bottom: 5px;
+    /* Small gap between preview and input bar */
+    box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.4);
+    /* Deeper shadow */
+    z-index: 100;
+    /* Ensure it's above other bottom bar elements */
+    gap: 15px;
+    /* Space between elements in the preview */
+    animation: slideInUp 0.3s ease-out;
+    /* Add a smooth animation */
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.upload-preview-thumb {
+    max-width: 100%;
+    max-height: 180px;
+    /* Adjust max height for preview image/video */
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    /* Ensure content fits without cropping */
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: #000;
+    /* For video placeholder */
+}
+
+.document-preview-v2 {
+    /* Styling for the document preview (icon + name) */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.document-icon-preview-v2 {
+    /* Icon inside the document preview */
+    width: 30px;
+    height: 30px;
+    filter: invert(1);
+    /* Makes the icon white */
+    flex-shrink: 0;
+}
+
+.upload-progress-bar {
+    width: 100%;
+    /* Take full width of parent */
+    height: 14px;
+    /* Slightly taller */
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 7px;
+    overflow: hidden;
+    position: relative;
+    margin-top: 10px;
+}
+
+.upload-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    /* Green gradient */
+    width: 0%;
+    /* Controlled by JS */
+    transition: width 0.1s linear;
+}
+
+.upload-progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+.cancel-upload-btn {
+    background-color: #f44336;
+    /* Red cancel button */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+    align-self: flex-end;
+    /* Align to the right in the column */
+    margin-top: -10px;
+    /* Pull it up slightly over preview */
+    margin-right: -10px;
+    /* Pull it right slightly over preview */
+}
+
+.cancel-upload-btn:hover {
+    background-color: #d32f2f;
+}
+
+/* --- Mobile Adjustments --- */
+@media (max-width: 768px) {
+    .chat .bottom {
+        padding: 10px;
+        gap: 8px;
+        /* Reduce gap on mobile */
+    }
+
+    .upload-label-v2 {
+        width: 30px;
+        height: 30px;
+    }
+
+    .upload-label-v2 img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .chat .bottom .send-btn-v2 {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+
+    .my-input {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .media-upload-preview {
+        padding: 10px;
+        gap: 10px;
+        border-radius: 10px 10px 0 0;
+        margin-bottom: 0;
+        /* Remove gap on mobile if it causes issues */
+    }
+
+    .upload-preview-thumb {
+        max-height: 150px;
+    }
+
+    .document-preview-v2 {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .document-icon-preview-v2 {
+        width: 25px;
+        height: 25px;
+    }
+
+    .upload-progress-bar {
+        height: 12px;
+    }
+
+    .upload-progress-text {
+        font-size: 10px;
+    }
+
+    .cancel-upload-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
+/* ... (Your existing chat.css content below this point) ... */
+
+.chat .bottom .emoji {
+    position: relative;
+}
+
+/* ✅ NEW: Styles for the emoji icon itself (the one that opens the picker) */
+.chat .bottom .emoji img {
+    width: 24px;
+    /* Default size */
+    height: 24px;
+    cursor: pointer;
+    /* --- IMPORTANT: Comment out or remove this line if your emoji is not showing --- */
+    /* filter: brightness(0) invert(1); */
+}
+
+.chat .bottom .emoji .picker {
+    position: absolute;
+    bottom: 50px;
+    right: 5px;
+}
+
+.chat .bottom .sendButton {
+    /* This class is effectively replaced by .send-btn-v2 but kept for completeness based on original input */
+    background-color: #5183fe;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+}
+
+.chat .bottom .sendButton:disabled {
+    background-color: #5183feb4;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.chat .bottom .sendButton:not(:disabled):hover {
+    background-color: #3968d4;
+}
+
+
+.my-input:disabled {
+    background-color: rgba(17, 25, 40, 0.3);
+    color: #aaa;
+    cursor: not-allowed;
+    border-color: transparent;
+    opacity: 0.6;
+}
+
+.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: grayscale(100%);
+    transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+/* Universal mobile-friendly tweak */
+* {
+    box-sizing: border-box;
+}
+
+/* Tablet and below */
+@media (max-width: 768px) {
+    /* Updated .chat rule moved to the top for better grouping and clarity */
+    /* .chat {
+        flex: 1;
+        border: none;
+        padding: 0 10px;
+    } */
+
+    .chat .center {
+        padding: 12px;
+        gap: 10px;
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        /* Ensure this is effective for smooth scrolling on iOS */
+    }
+
+    .chat .center .message {
+        max-width: 100%;
+        gap: 12px;
+    }
+
+    .chat .bottom {
+        position: sticky;
+        bottom: 0;
+        padding: 10px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        z-index: 10;
+        /* Ensure it's above other elements */
+    }
+
+    .chat .bottom .icons {
+        display: flex;
+        gap: 10px;
+    }
+
+    /* ✅ NEW: Mobile adjustment for the emoji icon */
+    .chat .bottom .emoji img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .chat .bottom .sendButton {
+        padding: 10px 14px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    .chat .bottom .emoji .picker {
+        bottom: 60px;
+        width: 95vw;
+        max-width: 280px;
+        right: 1px;
+        transform: translateX(-10%);
+    }
+
+    .my-input {
+        flex: 1;
+        padding: 10px 14px;
+        font-size: 15px;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .chat .bottom .sendButton {
+        font-size: 15px;
+        padding: 10px;
+    }
+
+    .my-input {
+        font-size: 14px;
+    }
+
+    .chat .center .message .texts p {
+        padding: 12px 16px;
+        background-color: rgba(255, 255, 255, 0.08);
+        color: white;
+        border-radius: 10px;
+        word-wrap: break-word;
+        display: inline-block;
+        /* NEW: shrink to fit content */
+        max-width: 100%;
+        /* keep within screen bounds */
+        width: fit-content;
+        /* prevent full width on short text */
+    
+    }
+
+
+    .chat .center .message .texts span {
+        font-size: 12px;
+        margin-left: 20%;
+    }
+
+}
+
+.detail-container {
+    position: absolute;
+    right: 0;
+    top: 70px;
+    width: 300px;
+    height: calc(100% - 70px);
+    background-color: #111927;
+    border-left: 1px solid #dddddd35;
+    z-index: 999;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .detail-container {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        height: 100%;
+        z-index: 999;
+    }
+
+    .mobile-detail-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #111927;
+        z-index: 999;
+        overflow-y: auto;
+    }
+
+    .mobile-detail-overlay .close-detail {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        background: transparent;
+        color: white;
+        border: none;
+        font-size: 26px;
+        cursor: pointer;
+        z-index: 1000;
+    }
+}
+
+.back-button {
+    width: 28px;
+    height: 28px;
+    margin-right: 12px;
+    color: white;
+    /* Or #000 for light theme */
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.back-button:hover {
+    transform: scale(1.1);
+}
+
+.date-separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #ffffffcc;
+    font-weight: 500;
+    position: relative;
+}
+
+.date-separator::before,
+.date-separator::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 0 10px;
+}
+
+.date-separator span {
+    background-color: #2a2d34;
+    padding: 6px 12px;
+    border-radius: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.call-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    /* Darker overlay */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    /* Ensure it's on top of other content */
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.call-overlay p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.video-streams {
+    display: flex;
+    gap: 20px;
+    /* Space between videos */
+    margin-bottom: 30px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    /* Max width for the video container */
+    flex-wrap: wrap;
+    /* Allow videos to wrap on smaller screens */
+    position: relative;
+    /* Needed for absolute positioning of local video */
+}
+
+.local-video,
+.remote-video {
+    width: 100%;
+    max-width: 400px;
+    /* Individual video max width */
+    height: auto;
+    /* Maintain aspect ratio */
+    border-radius: 12px;
+    background-color: #222;
+    /* Darker placeholder */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    /* Subtle shadow */
+    object-fit: cover;
+    /* Cover the video area */
+    transition: transform 0.3s ease;
+    /* Smooth transition for scaling */
+}
+
+/* Local video usually smaller and in a corner or alongside */
+.local-video {
+    border: 2px solid #5cb85c;
+    /* Green border for local video */
+    max-width: 180px;
+    /* Smaller for local */
+    position: absolute;
+    /* Position relative to .video-streams */
+    bottom: 20px;
+    right: 20px;
+    z-index: 2001;
+    /* Above other content in call overlay */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    transform-origin: bottom right;
+    /* Scale from bottom right */
+}
+
+/* Remote video (main view) */
+.remote-video {
+    border: 2px solid #007bff;
+    /* Blue border for remote video */
+    flex-grow: 1;
+    /* Allow remote video to grow */
+    min-height: 250px;
+    /* Ensure a minimum height for remote */
+}
+
+
+/* Adjust for smaller screens (mobile) */
+@media (max-width: 768px) {
+    .video-streams {
+        flex-direction: column;
+        gap: 15px;
+        padding: 0 10px;
+        /* Add some padding */
+        align-items: center;
+        /* Center items in column layout */
+    }
+
+    .local-video,
+    .remote-video {
+        max-width: 90%;
+        /* Wider on small screens */
+    }
+
+    .local-video {
+        position: relative;
+        /* Stack locally on mobile, not absolute */
+        bottom: unset;
+        right: unset;
+        max-width: 60%;
+        /* Still smaller than remote */
+        margin-top: 15px;
+        /* Add space when stacked */
+    }
+}
+
+
+.end-call-btn {
+    background-color: #dc3545;
+    /* Red color for end call */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.end-call-btn:hover {
+    background-color: #c82333;
+    transform: scale(1.05);
+}
+
+.end-call-btn img {
+    width: 35px;
+    height: 35px;
+    filter: invert(1);
+    /* Makes the red end call icon white */
+}
+
+/* Incoming Call Box */
+.caller-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(45, 45, 45, 0.98);
+    /* Dark background, slightly more opaque */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    color: white;
+    z-index: 2002;
+    /* Ensure it's above the call overlay if both are somehow present */
+    width: 90%;
+    max-width: 400px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: fadeIn 0.5s ease-out;
+    /* Add a fade-in animation */
+}
+
+/* Keyframes for fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.caller-text {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+}
+
+.caller-actions {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.accept-btn,
+.decline-btn {
+    padding: 15px 30px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.accept-btn {
+    background-color: #28a745;
+    /* Green for accept */
+    color: white;
+}
+
+.accept-btn:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+.decline-btn {
+    background-color: #dc3545;
+    /* Red for decline */
+    color: white;
+}
+
+.decline-btn:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+/* --- NEW IMAGE PREVIEW STYLES --- */
+.chat .bottom .image-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex-grow: 1;
+    /* Allows it to take available space within the .bottom flex container */
+    padding: 10px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.3);
+    /* Semi-transparent background */
+    /* Ensure it fills the space where the input/buttons normally are */
+    justify-content: center;
+    /* Center content vertically */
+    box-sizing: border-box;
+    /* Include padding and border in the element's total width and height */
+}
+
+.chat .bottom .image-preview img {
+    max-width: 100%;
+    max-height: 150px;
+    /* Limit preview height */
+    width: auto;
+    /* Ensure it respects max-width/height */
+    height: auto;
+    /* Maintain aspect ratio */
+    border-radius: 5px;
+    object-fit: contain;
+    /* Ensure image fits within bounds */
+    border: 1px solid #777;
+    /* Border for the image */
+}
+
+.chat .bottom .image-preview-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    /* Add some space between image and buttons */
+}
+
+.chat .bottom .send-image-btn,
+.chat .bottom .cancel-image-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    font-size: 15px;
+    /* Match send button font size */
+}
+
+.chat .bottom .send-image-btn {
+    background-color: #28a745;
+    /* Green for send */
+    color: white;
+}
+
+.chat .bottom .send-image-btn:hover {
+    background-color: #218838;
+}
+
+.chat .bottom .cancel-image-btn {
+    background-color: #dc3545;
+    /* Red for cancel */
+    color: white;
+}
+
+.chat .bottom .cancel-image-btn:hover {
+    background-color: #c82333;
+}
+
+/* --- END NEW IMAGE PREVIEW STYLES --- */
+
+/* Mobile adjustments for the image preview */
+@media (max-width: 768px) {
+    .chat .bottom .image-preview {
+        padding: 8px;
+        /* Slightly less padding on mobile */
+        max-height: 180px;
+        /* Adjust max height for mobile preview */
+    }
+
+    .chat .bottom .image-preview img {
+        max-height: 100px;
+        /* Adjust image height within preview for mobile */
+    }
+
+    .chat .bottom .send-image-btn,
+    .chat .bottom .cancel-image-btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile phones (even smaller screens) */
+@media (max-width: 480px) {
+    .chat .bottom .image-preview {
+        padding: 5px;
+        max-height: 150px;
+    }
+
+    .chat .bottom .image-preview img {
+        max-height: 80px;
+    }
+
+    .chat .bottom .send-image-btn,
+    .chat .bottom .cancel-image-btn {
+        padding: 5px 10px;
+        font-size: 13px;
+    }
+}
+
+/* For the loading overlay on images */
+.image-container {
+    position: relative;
+    display: inline-block;
+    /* Or block, depending on layout */
+}
+
+.loading-overlay,
+.failed-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Semi-transparent overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    font-size: 0.9em;
+    border-radius: 8px;
+    /* Match message bubble border-radius */
+}
+
+.loading-spinner {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid #fff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.failed-overlay {
+    background-color: rgba(255, 0, 0, 0.6);
+    /* Red overlay for failed */
+}
+
+.message-status {
+    font-size: 0.7em;
+    margin-left: 5px;
+    /* Spacing between time and status */
+    opacity: 0.8;
+}
+
+.message-status.failed {
+    color: #ffcccc;
+    /* Light red for failed text status */
+}
+
+/* Ensure message info is displayed properly */
+.message .texts .message-info {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    /* Align to the right for own messages, left for others */
+    font-size: 0.8em;
+    color: #a0a0a0;
+    /* Lighter color for timestamp/status */
+    margin-top: 5px;
+}
+
+/* For messages sent by current user */
+.message.own .texts .message-info {
+    justify-content: flex-end;
+}
+
+/* For messages received by current user */
+.message:not(.own) .texts .message-info {
+    justify-content: flex-start;
+}
+
+/* chat.css */
+
+.message.own .pending-image {
+    opacity: 0.7;
+    /* Make it slightly transparent */
+    filter: grayscale(50%);
+    /* Optional: Make it look less vibrant */
+    /* Add a loading spinner or progress bar if desired */
+}
+
+.message.own .pending-status {
+    font-size: 0.75rem;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+.message.own .failed-status {
+    font-size: 0.75rem !important; /* Force this font size as well if this is the applicable rule */
+    color: #ff6b6b !important;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+/* --- Styles for Chat Messages with Media (from groupchatv2.css, adapted) --- */
+/* These styles control how images and videos look INSIDE the chat bubbles. */
+.chat-image-v2 {
+    max-width: 220px;
+ max-height: 220px;
+ border-radius: 8px;
+ object-fit: cover;
+ margin-top: 4px;
+}
+
+.chat-video-v2 {
+  max-width: 280px !important; /* Force this max-width for desktop/general view */
+  height: auto !important;     /* Ensure aspect ratio is maintained */
+  display: block !important;   /* Ensure it's treated as a block element */
+  border-radius: 8px;
+  object-fit: contain;
+  margin-top: 4px;
+  margin-left: auto; /* For centering or pushing to the right in 'own' messages */
+  margin-right: auto; /* For centering or pushing to the left */
+  background-color: #000; /* As seen in your inspector, keep it for visual consistency */
+}
+@media (max-width: 768px) {
+  .chat-video-v2 {
+    max-width: 80% !important; /* Force this max-width for mobile. Adjust 80% to 75% or 70% if still too wide. */
+    height: auto !important;   /* Crucial for mobile aspect ratio */
+    width: auto !important;    /* Prevents stretching beyond its max-width */
+    /* Remove or comment out any conflicting 'width: 100%' for .chat-video-v2 in mobile context */
+  }
+
+  /* For the video-message-wrapper on mobile, you can constrain it if you want more padding around the video */
+  .video-message-wrapper {
+    max-width: 95%; /* Make the wrapper a bit narrower than 100% of the bubble if desired */
+    margin: 0 auto; /* Center the wrapper within the message bubble */
+  }
+}
+/* Styles for pending media in chat bubbles (visual feedback during upload) */
+.pending-media {
+    opacity: 0.6;
+    /* Dim the media to indicate pending status */
+    filter: grayscale(80%);
+    /* Make it slightly desaturated */
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.pending-status {
+    font-size: 11px;
+    color: #888;
+    /* or a different color for pending */
+    text-align: right;
+    margin-top: 2px;
+    font-style: italic;
+}
+
+.failed-status {
+    font-size: 11px !important; /* Force this font size */
+    color: #dc3545 !important;
+    text-align: right;
+    margin-top: 2px;
+    font-weight: bold;
+}
+
+/* --- Styles for Media Upload Preview (from groupchatv2.css, adapted) --- */
+
+/* MINIMAL STYLES FOR .chat .bottom */
+/* Only add/ensure these properties for .chat .bottom to allow the preview overlay. */
+/* Keep ALL your other existing styles for .chat .bottom. */
+/* (These were duplicated, keeping only the ones that were changed directly above) */
+/* .chat .bottom { ... } */
+
+
+/* Main container for the media preview pop-up */
+.media-preview {
+    /* This seems to be the old .media-upload-preview from groupchat-v2.css, keep using .media-upload-preview */
+    /* Adapted from .media-upload-preview */
+    position: absolute;
+    bottom: 100%;
+    /* Position above the input bar */
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    /* Changed to column to stack thumb and actions */
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    padding: 12px;
+    /* Increased padding */
+    border-radius: 12px 12px 0 0;
+    /* Rounded top corners */
+    margin-bottom: 5px;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.3);
+    /* Enhanced shadow */
+    gap: 12px;
+    /* Increased gap */
+    overflow: hidden;
+    /* For rounded corners on content */
+    animation: slideUp 0.3s ease-out;
+    /* Added entry animation */
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Styles for the thumbnail image/video within the preview pop-up */
+.media-preview img,
+.media-preview video {
+     max-width: 150px !important;
+    max-height: 120px !important; /* Recommended: Adjust this to make the preview smaller while maintaining aspect ratio */
+    min-width: 80px; /* Keep a reasonable minimum */
+    min-height: 60px; /* Keep a reasonable minimum */
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    background-color: #000;
+}
+
+/* Container for send/cancel buttons within the preview */
+.media-preview-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    /* Take full width */
+    justify-content: center;
+}
+
+/* Styles for the Send and Cancel buttons in the preview pop-up */
+.send-media-btn,
+.cancel-media-btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    flex: 1;
+    /* Allow buttons to expand */
+    max-width: 150px;
+    /* Limit max width */
+}
+
+.send-media-btn {
+    background: linear-gradient(135deg, #1e90ff, #006ee6);
+    /* Blue gradient */
+    color: white;
+}
+
+.send-media-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #006ee6, #1e90ff);
+    box-shadow: 0 2px 8px rgba(30, 144, 255, 0.4);
+}
+
+.cancel-media-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.cancel-media-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.3);
+    color: #ff4081;
+    /* Highlight with a vibrant color */
+}
+
+.send-media-btn:disabled,
+.cancel-media-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Progress bar styles (ONLY if you add the HTML structure to chat.jsx as suggested) */
+/* (These were duplicated, keeping only the ones that were changed directly above) */
+/* .upload-progress-bar { ... } */
+/* .upload-progress-fill { ... } */
+/* .upload-progress-text { ... } */
+
+
+/* === NEW ISOLATED STYLES FOR MEDIA UPLOAD ICONS === */
+/* These styles apply ONLY to the image and video upload buttons you added the new classes to. */
+.media-upload-icon-label {
+    /* This seems to be replaced by .upload-label-v2 now */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    /* This gives it a background, remove if not desired */
+    border-radius: 8px;
+    /* Rounded corners, remove if not desired */
+    padding: 6px 10px;
+    /* Padding around the icon, adjust/remove if not desired */
+    transition: background 0.2s ease, transform 0.1s ease;
+    cursor: pointer;
+}
+
+.media-upload-icon-label:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+    /* Subtle hover effect */
+}
+
+.media-upload-icon-img {
+    width: 22px;
+    /* Standardize icon size */
+    height: 22px;
+    /* This filter makes the icon white. If your original icons were a specific color
+     and you want to preserve that, you can remove this line. */
+    filter: brightness(0) invert(1);
+}
+
+/* Responsive adjustments for media elements */
+@media (max-width: 768px) {
+     .chat-image-v2,
+    .chat-video-v2 {
+        max-width: 80vw;    /* Keep this for mobile responsiveness *      /* CRITICAL: Ensure aspect ratio on mobile */
+        /* max-height: 250px; */ /* Consider removing this if `height: auto` is doing its job */
+        display: block;
+    }
+
+    .media-preview {
+        padding: 10px;
+        gap: 10px;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .media-preview img,
+    .media-preview video {
+       max-width: 120px !important;
+        max-height: 90px !important;
+        /* Adjusted for smaller mobile preview */
+    }
+
+    .send-media-btn,
+    .cancel-media-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    /* (These were duplicated, keeping only the ones that were changed directly above) */
+    /* .upload-progress-bar { ... } */
+    /* .upload-progress-text { ... } */
+
+    .media-upload-icon-label {
+        padding: 4px 8px;
+        /* Slightly smaller padding on mobile */
+    }
+
+    .media-upload-icon-img {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* Styles for the main chat component, assuming existing base styles */
+/* .chat { ... } */
+/* .chat .top { ... } */
+/* .chat .top .user { ... } */
+/* .chat .top .user img { ... } */
+/* This is the image we added onClick to */
+/* .chat .top .texts { ... } */
+/* .chat .top .icons { ... } */
+/* .chat .center { ... } */
+/* .chat .bottom { ... } */
+
+/* NEW: Profile Picture Preview Overlay */
+.profile-preview-overlay {
+    position: fixed;
+    /* Covers the entire viewport */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    /* Full viewport width */
+    height: 100vh;
+    /* Full viewport height */
+    background-color: rgba(0, 0, 0, 0.8);
+    /* Darker, semi-transparent background */
+    display: flex;
+    /* Use flexbox for centering */
+    justify-content: center;
+    /* Center horizontally */
+    align-items: center;
+    /* Center vertically */
+    z-index: 3000;
+    /* Higher than other modals (like AddUser modal) */
+    animation: fadeIn 0.2s ease-out;
+    /* Fade-in effect */
+}
+
+/* NEW: Profile Picture Preview Content Box */
+.profile-preview-content {
+    background-color: #1a2233;
+    /* Dark background for the modal content */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    /* Stronger shadow */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    /* Stack image and username */
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    /* For positioning the close button */
+    max-width: 90vw;
+    /* Max width relative to viewport */
+    max-height: 90vh;
+    /* Max height relative to viewport */
+    overflow: hidden;
+    /* Hide overflow if image is too large */
+    animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Pop-in effect */
+}
+
+/* NEW: Profile Picture within the Preview */
+.profile-preview-img {
+    max-width: 100%;
+    /* Ensure image fits within its container */
+    max-height: 70vh;
+    /* Limit image height to prevent overflow */
+    border-radius: 8px;
+    /* Slightly rounded corners for the image */
+    object-fit: contain;
+    /* Ensures the whole image is visible, scales down if needed */
+    border: 2px solid #5183fe;
+    /* Optional border matching your theme */
+}
+
+/* NEW: Username within the Preview */
+.profile-preview-username {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    /* Ensure long usernames truncate */
+}
+
+/* NEW: Close Button for Profile Picture Preview */
+
+
+/* Keyframe Animations (can be added to your existing index.css or a global animation file if desired) */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+/* chat.css additions */
+
+/* NEW: Styles for the document display within chat messages */
+.chat-document-link {
+    display: inline-flex;
+    /* Use inline-flex to keep it inline but allow alignment */
+    align-items: center;
+    gap: 8px;
+    background-color: #007bff;
+    /* Example: a blue background for document links */
+    padding: 8px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    /* Remove underline */
+    color: white;
+    /* Text color */
+    max-width: 100%;
+    overflow: hidden;
+    word-break: break-all;
+    /* Break long file names */
+    white-space: normal;
+    transition: background-color 0.2s ease;
+}
+
+.chat-document-link:hover {
+    background-color: #0056b3;
+    /* Darker blue on hover */
+}
+
+.chat-document-link .document-icon {
+    width: 20px;
+    height: 20px;
+    filter: invert(1);
+    /* Makes the icon white if it's dark */
+}
+
+.chat-document-link span {
+    flex-grow: 1;
+    /* Allow the text to take available space */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Add ellipsis for long file names */
+}
+
+/* NEW: Styles for the document preview when selected for upload */
+.media-preview .document-preview {
+    /* This seems to be the old .media-preview from groupchat-v2.css, use .media-upload-preview instead. */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    max-height: 90px;
+}
+
+.media-preview .document-preview .document-icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.media-preview .document-preview span {
+    font-weight: bold;
+    color: #fff;
+}
+
+/* Styles for chat.css */
+
+.image-container-with-actions {
+    position: relative;
+    display: inline-block;
+    /* To contain the image and position actions relative to it */
+    cursor: pointer;
+    /* Indicates it's interactive */
+}
+
+.image-actions {
+    position: absolute;
+    bottom: 5px;
+    /* Adjust as needed */
+    right: 5px;
+    /* Adjust as needed */
+    display: flex;
+    gap: 5px;
+    background-color: rgba(0, 0, 0, 0.6);
+    /* Semi-transparent background */
+    border-radius: 5px;
+    padding: 3px 5px;
+    opacity: 0;
+    /* Hidden by default */
+    pointer-events: none;
+    /* Allows clicks to pass through when hidden */
+}
+
+.image-container-with-actions:hover .image-actions {
+    opacity: 1;
+    /* Visible on hover */
+    pointer-events: auto;
+    /* Enables clicks on hover */
+}
+
+.image-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+}
+
+.image-actions .action-icon {
+    width: 16px;
+    /* Adjust icon size as needed */
+    height: 18px;
+    /* Adjust icon size as needed */
+    filter: invert(100%);
+    /* Make icons white for dark backgrounds */
+}
+.video-message-wrapper {
+    /* Set a hard max-width for the video container. Adjust this value (e.g., 280px, 320px)
+       until the video fits well within your chat bubbles. This is the most important line! */
+    max-width: 320px; /* <--- CRITICAL: Adjust this value to your desired maximum video width */
+    width: 100%;      /* Ensures it scales down to 100% of its parent up to max-width */
+    height: auto;     /* Ensures the wrapper maintains its aspect ratio based on the video inside */
+    margin-top: 4px;  /* Keep consistent with existing margin-top for media */
+    border-radius: 8px; /* Match video border-radius for the wrapper */
+    overflow: hidden; /* Important: Ensures the video player itself stays within bounds */
+    display: block;   /* Ensures it takes its own line within the flex column */
+}
+
